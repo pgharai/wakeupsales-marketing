@@ -85,17 +85,18 @@ export function CommandSearch() {
 
   return (
     <>
+      {/* Icon-only trigger. Ctrl K or Cmd K still opens the search from anywhere. */}
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex items-center gap-2 rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink/70 shadow-sm transition-colors hover:text-ink"
+        title={`Search (${mac ? "⌘K" : "Ctrl K"})`}
+        className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-white text-ink/70 shadow-sm transition-colors hover:text-ink"
         aria-label="Search the site"
       >
-        <span aria-hidden>⌕</span>
-        <span className="hidden sm:inline">Search</span>
-        <kbd className="hidden rounded border border-line bg-card px-1.5 py-0.5 font-mono text-[11px] text-ink/60 md:inline">
-          {mac ? "⌘K" : "Ctrl K"}
-        </kbd>
+        <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-4.2-4.2" />
+        </svg>
       </button>
 
       {open && (

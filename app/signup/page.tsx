@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Sign up",
-  description: "Create a Wakeupsales account.",
+  description: "Create a free Wakeupsales account with your email. The free plan has one pipeline and up to 100 open deals, with no trial clock.",
   robots: { index: false, follow: false },
 };
 

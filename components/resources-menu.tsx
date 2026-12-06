@@ -50,7 +50,18 @@ export function ResourcesMenu() {
         className="flex items-center gap-1 text-ink/80 hover:text-ink"
       >
         Resources
-        <span aria-hidden className={`text-xs transition-transform ${open ? "rotate-180" : ""}`}>▾</span>
+        <svg
+          aria-hidden
+          viewBox="0 0 24 24"
+          className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
       </button>
 
       {open && (

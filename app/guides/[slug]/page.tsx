@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ResourceArticle } from "@/components/resource-page";
 import { GUIDES } from "@/content/resources";
+import { pageAlternates, seoTitle } from "@/lib/seo";
 
 type Params = { slug: string };
 
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const r = GUIDES.find((x) => x.slug === slug);
   if (!r) return {};
-  return { title: r.title, description: r.description };
+  return { title: seoTitle(r.title), description: r.description, ...pageAlternates(`/guides/${slug}/`) };
 }
 
 export default async function GuidePage({ params }: { params: Promise<Params> }) {

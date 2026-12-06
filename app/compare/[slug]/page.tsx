@@ -4,6 +4,7 @@ import { CompareAlternative } from "@/components/compare-alternative";
 import { ResourceArticle } from "@/components/resource-page";
 import { COMPETITORS, type Competitor } from "@/content/competitors";
 import { COMPARE } from "@/content/resources";
+import { pageAlternates, seoTitle } from "@/lib/seo";
 
 type Params = { slug: string };
 
@@ -27,13 +28,14 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const alt = findAlternative(slug);
   if (alt) {
     return {
-      title: `${alt.name} alternative: Wakeupsales compared`,
+      title: seoTitle(`${alt.name} alternative: Wakeupsales compared`),
       description: `How Wakeupsales compares with ${alt.name} for a solo business or a small team: features, pricing, and when ${alt.name} is the better choice.`,
+      ...pageAlternates(`/compare/${slug}/`),
     };
   }
   const r = COMPARE.find((x) => x.slug === slug);
   if (!r) return {};
-  return { title: r.title, description: r.description };
+  return { title: seoTitle(r.title), description: r.description, ...pageAlternates(`/compare/${slug}/`) };
 }
 
 export default async function ComparePage({ params }: { params: Promise<Params> }) {

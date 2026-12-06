@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { PricingCards } from "@/components/pricing-toggle";
 import { PLANS } from "@/content/pricing";
+import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  ...pageAlternates("/pricing/"),
   title: "Pricing",
-  description: "Free, Solo, and Pro plans for solo operators. Monthly or annual billing. Pro+ is coming later.",
+  description: "Compare the free plan, Solo and Pro plans for Wakeupsales. The free plan has one pipeline and up to 100 open deals, with no trial clock.",
 };
 
 const GROUPS: { title: string; rows: { label: string; values: string[] }[] }[] = [

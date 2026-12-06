@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { FeaturePage, NextStepsMock } from "@/components/feature-page";
+import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  ...pageAlternates("/features/weekly-review/"),
   title: "Weekly review",
-  description: "A weekly page with the deals won and lost, the stage moves, and the stale deals that have had no activity for a while.",
+  description: "Run a short weekly pipeline review in Wakeupsales. See open deals, stuck deals and next steps in one view, then decide what to do this week.",
 };
 
 export default function WeeklyReviewPage() {

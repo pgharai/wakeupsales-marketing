@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { SearchBox } from "@/components/search-box";
+import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  ...pageAlternates("/search/"),
   title: "Search",
-  description: "Search the Wakeupsales site.",
+  description: "Search every page of the Wakeupsales site, including comparisons, guides, templates and blog articles, by keyword. Find the answer you need fast.",
   robots: { index: false, follow: true },
 };
 

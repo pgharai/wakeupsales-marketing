@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Sign in",
-  description: "Sign in to Wakeupsales.",
+  description: "Sign in to your Wakeupsales account with an email link. No password needed, and your pipeline and contacts stay in your own CRM account.",
   robots: { index: false, follow: false },
 };
 

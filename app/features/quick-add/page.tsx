@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { BoardMock, FeaturePage } from "@/components/feature-page";
+import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  ...pageAlternates("/features/quick-add/"),
   title: "Quick add from a stage",
-  description: "Add a deal from a pipeline column with a title and a stage. It stays on the board instead of opening a form.",
+  description: "Add a lead in seconds from the board. Wakeupsales keeps the setup short, so a new inquiry becomes a deal with a stage and a next step right away.",
 };
 
 export default function QuickAddPage() {

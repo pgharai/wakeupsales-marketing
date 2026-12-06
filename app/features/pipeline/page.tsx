@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { BoardMock, FeaturePage } from "@/components/feature-page";
+import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  ...pageAlternates("/features/pipeline/"),
   title: "Pipeline board",
-  description: "A pipeline board for a solo business or a small team: drag deals between stages, add a deal from any column, switch to a list, and set stage colors and win chances.",
+  description: "See every deal on one pipeline board, with stages, values and next steps. Wakeupsales shows the deals that need attention before they go quiet.",
 };
 
 export default function PipelinePage() {

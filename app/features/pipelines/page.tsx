@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { BoardMock, FeaturePage } from "@/components/feature-page";
+import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  ...pageAlternates("/features/pipelines/"),
   title: "Custom pipelines and stages",
-  description: "Name your stages, pick their colors, and keep more than one pipeline, for different kinds of work.",
+  description: "Set up one or more pipelines with your own stages. Wakeupsales keeps each deal in the right stage, so your board matches how you actually sell.",
 };
 
 export default function PipelinesPage() {

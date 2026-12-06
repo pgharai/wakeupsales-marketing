@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { FeaturePage, SearchMock } from "@/components/feature-page";
+import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  ...pageAlternates("/features/search/"),
   title: "Search",
-  description: "One search box for leads, deals, contacts, meetings, proposals, and pages. Open it with Ctrl K or Cmd K.",
+  description: "Find any contact or deal by name, company or note in Wakeupsales. Search runs across your pipeline, so you can jump to the right record fast.",
 };
 
 export default function SearchFeaturePage() {

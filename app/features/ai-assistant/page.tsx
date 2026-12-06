@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { AssistantMock, FeaturePage } from "@/components/feature-page";
+import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  ...pageAlternates("/features/ai-assistant/"),
   title: "AI assistant access",
   description: "On Pro, an MCP server lets your AI assistant read your pipeline, move deals, and log work, with a token you can revoke at any time.",
 };

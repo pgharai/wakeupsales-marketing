@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ResourceArticle } from "@/components/resource-page";
 import { TEMPLATES } from "@/content/resources";
+import { pageAlternates, seoTitle } from "@/lib/seo";
 
 type Params = { slug: string };
 
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const r = TEMPLATES.find((x) => x.slug === slug);
   if (!r) return {};
-  return { title: r.title, description: r.description };
+  return { title: seoTitle(r.title), description: r.description, ...pageAlternates(`/templates/${slug}/`) };
 }
 
 export default async function TemplatePage({ params }: { params: Promise<Params> }) {

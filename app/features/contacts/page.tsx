@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { FeaturePage } from "@/components/feature-page";
+import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  ...pageAlternates("/features/contacts/"),
   title: "Contacts and activity log",
-  description: "Keep people and their deals together, and log each call, email or meeting so the history is in one place.",
+  description: "Keep every contact with their deals, notes and next steps in one place. Wakeupsales is a CRM built for solo operators and very small teams.",
 };
 
 function ContactMock() {

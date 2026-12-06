@@ -25,6 +25,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...TEMPLATES.map((r) => `/templates/${r.slug}/`),
     "/blog/",
     ...POSTS.map((p) => `/blog/${p.slug}/`),
+    "/privacy/",
+    "/terms/",
+    "/cookies/",
   ];
   return paths.map((p) => ({ url: `${site.url}${p}`, lastModified: site.pricesCheckedOn }));
 }

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { FeaturePage } from "@/components/feature-page";
+import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  ...pageAlternates("/features/csv-export/"),
   title: "CSV export",
-  description: "Download every deal as a CSV file that opens in Excel, Google Sheets or Numbers.",
+  description: "Export your deals to a CSV file from Wakeupsales at any time. Your data stays yours, so you can open it in a spreadsheet or move it to another tool.",
 };
 
 function CsvMock() {

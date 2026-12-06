@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PrimaryCta } from "@/components/cta";
 import { site } from "@/lib/site";
+import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  ...pageAlternates("/features/"),
   title: "Features",
-  description: "The Wakeupsales pipeline board, next steps, AI assistant access, and search.",
+  description: "The Wakeupsales features for solo operators: a pipeline board, next steps for every deal, AI assistant access, search, quick add and weekly review.",
 };
 
 const PAGES = [

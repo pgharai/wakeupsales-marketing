@@ -2,9 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 import { CommandSearch } from "@/components/command-search";
+import { CookieConsent } from "@/components/cookie-consent";
+import { TagManager } from "@/components/tag-manager";
+import { CookieSettingsButton } from "@/components/cookie-settings-button";
 import { ResourcesMenu } from "@/components/resources-menu";
 import { COMPETITORS } from "@/content/competitors";
 import { site } from "@/lib/site";
+import { ORGANIZATION_LD, WEBSITE_LD, jsonLdProps } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -13,11 +17,12 @@ export const metadata: Metadata = {
   openGraph: { siteName: site.name, type: "website", url: site.url },
 };
 
-const NAV = [
+// Main menu order: Features, Compare, Resources, Pricing. Resources is a dropdown, rendered between them.
+const NAV_BEFORE_RESOURCES = [
   { href: "/features/", label: "Features" },
-  { href: "/pricing/", label: "Pricing" },
   { href: "/compare/", label: "Compare" },
 ];
+const NAV_AFTER_RESOURCES = [{ href: "/pricing/", label: "Pricing" }];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -42,34 +47,60 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-3.5">
             <Link href="/" aria-label={`${site.name} home`} className="flex items-center gap-2.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/logo-mark.svg" alt="" width={30} height={30} />
+              <img src="/brand/logo-wakeupsales.png" alt="" width={32} height={32} className="rounded-full" />
               <span className="text-base font-semibold tracking-tight">{site.name}</span>
             </Link>
             <nav aria-label="Main" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-              {NAV.map((n) => (
+              {NAV_BEFORE_RESOURCES.map((n) => (
                 <Link key={n.href} href={n.href} className="text-ink/80 hover:text-ink">
                   {n.label}
                 </Link>
               ))}
               <ResourcesMenu />
+              {NAV_AFTER_RESOURCES.map((n) => (
+                <Link key={n.href} href={n.href} className="text-ink/80 hover:text-ink">
+                  {n.label}
+                </Link>
+              ))}
               <CommandSearch />
-              <a
-                href={site.signinPath}
-                className="whitespace-nowrap rounded-lg bg-dawn px-4 py-2 font-semibold text-white hover:bg-[#b3361a]"
-              >
+              <a href={site.signinPath} className="whitespace-nowrap text-ink/80 hover:text-ink">
                 Sign in
+              </a>
+              <a
+                href={site.signupPath}
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-dawn px-4 py-2.5 font-semibold text-white shadow-sm hover:bg-[#b3361a]"
+              >
+                Start free
+                <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg>
               </a>
             </nav>
           </div>
         </header>
 
+        <script {...jsonLdProps(ORGANIZATION_LD)} />
+        <script {...jsonLdProps(WEBSITE_LD)} />
         <main data-pagefind-body>{children}</main>
+        <CookieConsent />
+        <TagManager />
 
         <footer data-pagefind-ignore className="mt-24 border-t border-line bg-card">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 text-sm text-ink/75 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <div className="font-semibold text-ink">{site.name}</div>
+              <div className="flex items-center gap-2.5 font-semibold text-ink">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brand/logo-wakeupsales.png" alt="" width={28} height={28} />
+                <span>{site.name}</span>
+              </div>
               <p className="mt-3 leading-relaxed">{site.tagline}. Every lead is a deal.</p>
+              <div className="mt-5 flex items-center gap-4 text-ink/70">
+                <a href="https://x.com/wakeupsales" target="_blank" rel="noopener noreferrer" aria-label="Wakeupsales on X" className="hover:text-ink">
+                  <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </a>
+              </div>
             </div>
             <div className="flex flex-col gap-2.5">
               <span className="font-semibold text-ink">Product</span>
@@ -95,7 +126,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/for/" className="hover:text-ink">Use cases</Link>
               <Link href="/compare/" className="hover:text-ink">Tools compared</Link>
               <a href="/llms.txt" className="hover:text-ink">For AI assistants (llms.txt)</a>
-              <span className="pt-4 text-ink/60">© {new Date().getFullYear()} {site.name}</span>
+            </div>
+          </div>
+          <div className="border-t border-line">
+            <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-6 text-sm text-ink/70 sm:flex-row sm:items-center sm:justify-between">
+              <span>© {new Date().getFullYear()} {site.name}</span>
+              <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                <Link href="/terms/" className="hover:text-ink">Terms</Link>
+                <Link href="/privacy/" className="hover:text-ink">Privacy</Link>
+                <Link href="/cookies/" className="hover:text-ink">Cookies</Link>
+                <CookieSettingsButton />
+                <a href="/sitemap.xml" className="hover:text-ink">Sitemap</a>
+              </nav>
             </div>
           </div>
         </footer>

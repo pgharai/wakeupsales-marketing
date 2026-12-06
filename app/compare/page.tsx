@@ -4,10 +4,12 @@ import { PrimaryCta } from "@/components/cta";
 import { COMPETITORS } from "@/content/competitors";
 import { COMPARE } from "@/content/resources";
 import { site } from "@/lib/site";
+import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  ...pageAlternates("/compare/"),
   title: "Compare Wakeupsales to every alternative",
-  description: "How Wakeupsales compares with HubSpot, YouSpot, Folk, Bigin and other CRMs for solo businesses, and with spreadsheets and general tools for a solo business or a small team.",
+  description: "Compare Wakeupsales with HubSpot, Folk, Bigin, spreadsheets and other tools for a solo business or a small team, and choose the right fit.",
 };
 
 export default function CompareIndex() {

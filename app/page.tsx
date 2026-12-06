@@ -3,6 +3,12 @@ import { PrimaryCta, SecondaryCta } from "@/components/cta";
 import { COMPETITORS } from "@/content/competitors";
 import { PLANS } from "@/content/pricing";
 import { site } from "@/lib/site";
+import type { Metadata } from "next";
+import { faqLd, jsonLdProps, pageAlternates } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  ...pageAlternates("/"),
+};
 
 const FAQ = [
   {
@@ -74,6 +80,7 @@ const STEPS = [
 export default function HomePage() {
   return (
     <>
+      <script {...jsonLdProps(faqLd(FAQ))} />
       <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-16 lg:grid-cols-[1fr_1.05fr] lg:pt-24">
         <div>
           <span className="inline-flex items-center rounded-full bg-dawn-soft px-3.5 py-1.5 text-sm font-semibold text-dawn">

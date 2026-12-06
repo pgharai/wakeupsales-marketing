@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { FeaturePage, NextStepsMock } from "@/components/feature-page";
+import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  ...pageAlternates("/features/next-steps/"),
   title: "Next steps and follow-ups",
   description: "Every deal shows its next step. Overdue tasks and quiet deals are flagged, and the daily list is ready when you open the app.",
 };

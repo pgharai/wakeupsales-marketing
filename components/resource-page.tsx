@@ -5,6 +5,7 @@ import { AssistantMock, BoardMock, NextStepsMock, SearchMock } from "@/component
 import { EXTRAS, type Visual } from "@/content/resource-extras";
 import type { Resource } from "@/content/resources";
 import { site } from "@/lib/site";
+import { breadcrumbLd, faqLd, jsonLdProps } from "@/lib/seo";
 
 function VisualFor({ kind, resource }: { kind: Visual; resource: Resource }) {
   if (kind === "board") return <BoardMock />;
@@ -47,6 +48,17 @@ export function ResourceArticle({
   const related = siblings.filter((s) => s.slug !== resource.slug).slice(0, 3);
 
   return (
+    <>
+      <script
+        {...jsonLdProps(
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: crumb, path: crumbHref },
+            { name: resource.title, path: `${crumbHref}${resource.slug}/` },
+          ]),
+        )}
+      />
+      {faq.length > 0 && <script {...jsonLdProps(faqLd(faq))} />}
     <article className="pb-24 pt-16">
       {/* Hero */}
       <section className="mx-auto max-w-4xl px-5 text-center">
@@ -161,6 +173,7 @@ export function ResourceArticle({
         </div>
       </section>
     </article>
+    </>
   );
 }
 
