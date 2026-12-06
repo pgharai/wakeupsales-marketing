@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 72" role="img" aria-label="Wakeupsales">
+  <title>Wakeupsales</title>
+  <circle cx="36" cy="36" r="32" fill="#2b2118"/>
+  <path d="M18 46 C 27 46, 29 24, 45 24" fill="none" stroke="#f6efe4" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="49" cy="22" r="5" fill="#b84a26"/>
+  <text x="84" y="48" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" letter-spacing="-0.3" fill="#2b2118">Wakeupsales</text>
+</svg>

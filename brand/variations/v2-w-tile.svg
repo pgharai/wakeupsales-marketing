@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Wakeupsales">
+  <title>Wakeupsales</title>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#2b2118"/>
+  <path d="M20 30 A12 12 0 0 1 44 30 Z" fill="#b84a26"/>
+  <rect x="14" y="32" width="36" height="3" rx="1.5" fill="#f6efe4"/>
+  <path d="M14 44 L21 56 L32 44 L43 56 L50 44" fill="none" stroke="#f6efe4" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wakeupsales: logo and palette</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; background: #fafaf7; color: #1c1917; }
+  main { max-width: 960px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: #57534e; margin: 40px 0 14px; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .panel { border-radius: 16px; padding: 32px; display: flex; align-items: center; justify-content: center; min-height: 180px; }
+  .light { background: #ffffff; border: 1px solid #e7e5e4; }
+  .dark { background: #1e1b4b; }
+  .sw { border-radius: 16px; padding: 16px; min-height: 110px; display: flex; flex-direction: column; justify-content: flex-end; border: 1px solid #e7e5e4; }
+  .sw b { font-size: 14px; }
+  .sw span { font-size: 12px; opacity: .85; }
+  .hero { background: #fafaf7; border: 1px solid #e7e5e4; border-radius: 16px; padding: 32px; }
+  .hero h3 { font-size: 34px; line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.02em; }
+  .hero p { font-size: 17px; color: #44403c; margin: 0 0 20px; }
+  .btn { display: inline-block; background: #ea580c; color: #fff; padding: 12px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; margin-right: 8px; }
+  .btn2 { display: inline-block; border: 1px solid #1c1917; color: #1c1917; padding: 11px 17px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Wakeupsales</h1>
+  <p>Logo, palette, and a first look at the hero. Files: <code>brand/logo-mark.svg</code> and <code>brand/logo-horizontal.svg</code>.</p>
+
+  <h2>Logo</h2>
+  <div class="row">
+    <div class="panel light"><img src="logo-horizontal.svg" alt="Wakeupsales horizontal logo" style="height:64px"></div>
+    <div class="panel light"><img src="logo-mark.svg" alt="Wakeupsales mark" style="width:128px;height:128px"></div>
+    <div class="panel dark"><img src="logo-mark.svg" alt="Mark on dark background" style="width:128px;height:128px"></div>
+    <div class="panel light"><img src="logo-mark.svg" alt="Mark at favicon size" style="width:32px;height:32px"></div>
+  </div>
+
+  <h2>Palette</h2>
+  <div class="row">
+    <div class="sw" style="background:#1c1917;color:#fafaf7"><b>Ink</b><span>#1C1917 text and mark</span></div>
+    <div class="sw" style="background:#fafaf7"><b>Paper</b><span>#FAFAF7 page background</span></div>
+    <div class="sw" style="background:#ea580c;color:#fff"><b>Dawn</b><span>#EA580C primary action</span></div>
+    <div class="sw" style="background:#fff1e6"><b>Dawn soft</b><span>#FFF1E6 highlights</span></div>
+    <div class="sw" style="background:#1e1b4b;color:#fff"><b>Dusk</b><span>#1E1B4B dark sections</span></div>
+    <div class="sw" style="background:#0f766e;color:#fff"><b>Sage</b><span>#0F766E success, checks</span></div>
+  </div>
+
+  <h2>Hero preview</h2>
+  <div class="hero">
+    <h3>Every lead is a deal. Know what to do with each one today.</h3>
+    <p>Wakeupsales is a lightweight CRM for solopreneurs: one pipeline, no setup, and an AI assistant that can read and update it.</p>
+    <a class="btn" href="#">Start free</a><a class="btn2" href="#">See pricing</a>
+  </div>
+</main>
+</body>
+</html>

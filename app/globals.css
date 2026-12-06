@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/* Brand tokens. Change colors here and every page follows. See brand/README.md for the reasoning. */
+@theme {
+  /* Manicule palette: white page, near-black type, one red-orange accent. */
+  --color-ink: #111111; /* text */
+  --color-paper: #ffffff; /* page background */
+  --color-card: #fafafa; /* cards and panels */
+  --color-line: #e5e5e5; /* borders */
+  --color-dawn: #d1401f; /* primary action: red-orange */
+  --color-dawn-soft: #fbe9e4; /* highlight background */
+  --color-dusk: #111111; /* dark sections */
+  --color-sage: #d1401f; /* check marks use the accent */
+
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Headings: heavy, tight sans, as on Manicule. Body text uses Inter. */
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
