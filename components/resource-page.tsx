@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PrimaryCta, SecondaryCta } from "@/components/cta";
+import { inline } from "@/components/blog-article";
 import { AssistantMock, BoardMock, NextStepsMock, SearchMock } from "@/components/feature-page";
 import { EXTRAS, type Visual } from "@/content/resource-extras";
 import type { Resource } from "@/content/resources";
@@ -62,6 +63,23 @@ export function ResourceArticle({
         </div>
       </section>
 
+      {/* TL;DR */}
+      {resource.tldr.length > 0 && (
+        <section className="mx-auto mt-10 max-w-3xl px-5">
+          <div className="rounded-3xl border border-line bg-white p-7">
+            <h2 className="font-display text-lg font-bold">TL;DR</h2>
+            <ul className="mt-4 flex flex-col gap-2.5 text-[15px] leading-relaxed text-ink/80">
+              {resource.tldr.map((x) => (
+                <li key={x} className="flex gap-3">
+                  <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-dawn" />
+                  <span>{inline(x)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {/* Image */}
       <section className="mx-auto mt-14 max-w-4xl px-5">
         <VisualFor kind={visual} resource={resource} />
@@ -75,14 +93,14 @@ export function ResourceArticle({
             <div key={s.heading}>
               <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{s.heading}</h2>
               {s.paragraphs?.map((p) => (
-                <p key={p} className="mt-4 leading-relaxed text-ink/80">{p}</p>
+                <p key={p} className="mt-4 leading-relaxed text-ink/80">{inline(p)}</p>
               ))}
               {s.bullets && (
                 <ul className="mt-4 flex flex-col gap-2.5 text-[15px] text-ink/80">
                   {s.bullets.map((b) => (
                     <li key={b} className="flex gap-3">
                       <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sage" />
-                      {b}
+                      <span>{inline(b)}</span>
                     </li>
                   ))}
                 </ul>

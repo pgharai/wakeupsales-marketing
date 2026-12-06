@@ -3,12 +3,21 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-const ITEMS = [
-  { href: "/blog/", label: "Blog", body: "Listicles and articles on CRM tools, pricing and weekly reviews." },
-  { href: "/guides/", label: "Guides", body: "Short how-to steps for setting up and running your pipeline." },
-  { href: "/templates/", label: "Free templates", body: "Follow-up emails, pipeline stages, proposal outline and checklists." },
-  { href: "/for/", label: "Use cases", body: "Setups for consultants, designers, coaches and photographers." },
-  { href: "/compare/", label: "Tools compared", body: "Spreadsheets, Notion, Airtable, Trello and monday.com against Wakeupsales." },
+const LEARN = [
+  { href: "/blog/", label: "Blog", body: "Listicles and articles on CRM tools and weekly reviews.", mark: "B" },
+  { href: "/guides/", label: "Guides", body: "Short how-to steps for your pipeline.", mark: "G" },
+  { href: "/templates/", label: "Free templates", body: "Follow-up emails, stages, proposals, checklists.", mark: "T" },
+  { href: "/for/", label: "Use cases", body: "Setups for consultants, designers and coaches.", mark: "U" },
+];
+
+// Competitor rows. The tile is a letter mark, not the company's logo. Swap in official logo files
+// only with permission to use them.
+const COMPARE = [
+  { href: "/compare/notion/", name: "Notion", note: "Notes and a pipeline on one page", mark: "N", tile: "#111111" },
+  { href: "/compare/airtable/", name: "Airtable", note: "Spreadsheet-style base for deals", mark: "A", tile: "#1f6feb" },
+  { href: "/compare/google-sheets/", name: "Google Sheets", note: "A sheet used as a pipeline", mark: "S", tile: "#0f9d58" },
+  { href: "/compare/trello/", name: "Trello", note: "Cards and columns for deals", mark: "T", tile: "#0052cc" },
+  { href: "/compare/monday-com/", name: "monday.com", note: "Boards for work and sales", mark: "M", tile: "#6161ff" },
 ];
 
 export function ResourcesMenu() {
@@ -47,20 +56,64 @@ export function ResourcesMenu() {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 top-full z-50 mt-3 w-72 overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-xl"
+          className="absolute left-0 top-full z-50 mt-3 w-[30rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-3xl border border-line bg-white shadow-[0_24px_60px_rgba(0,0,0,0.12)]"
         >
-          {ITEMS.map((i) => (
+          <div className="grid grid-cols-2 gap-1 p-3">
+            <p className="col-span-2 px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-ink/50">Learn</p>
+            {LEARN.map((i) => (
+              <Link
+                key={i.href}
+                role="menuitem"
+                href={i.href}
+                onClick={() => setOpen(false)}
+                className="group flex gap-3 rounded-2xl p-3 hover:bg-card"
+              >
+                <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-dawn-soft text-sm font-bold text-dawn">
+                  {i.mark}
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold text-ink">{i.label}</span>
+                  <span className="mt-0.5 block text-xs leading-snug text-ink/60">{i.body}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="border-t border-line bg-card p-3">
+            <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-ink/50">Compare with Wakeupsales</p>
+            <ul className="grid gap-0.5">
+              {COMPARE.map((c) => (
+                <li key={c.href}>
+                  <Link
+                    role="menuitem"
+                    href={c.href}
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-3 rounded-2xl px-3 py-2.5 hover:bg-white"
+                  >
+                    <span
+                      aria-hidden
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-bold text-white"
+                      style={{ background: c.tile }}
+                    >
+                      {c.mark}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold text-ink">{c.name}</span>
+                      <span className="block truncate text-xs text-ink/60">{c.note}</span>
+                    </span>
+                    <span aria-hidden className="text-sm text-ink/40">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
             <Link
-              key={i.href}
-              role="menuitem"
-              href={i.href}
+              href="/compare/"
               onClick={() => setOpen(false)}
-              className="block rounded-xl px-4 py-3 hover:bg-card"
+              className="mt-2 block rounded-xl px-3 py-2 text-center text-sm font-semibold text-dawn hover:bg-white"
             >
-              <span className="block text-sm font-semibold text-ink">{i.label}</span>
-              <span className="mt-0.5 block text-sm text-ink/65">{i.body}</span>
+              See all comparisons
             </Link>
-          ))}
+          </div>
         </div>
       )}
     </div>
