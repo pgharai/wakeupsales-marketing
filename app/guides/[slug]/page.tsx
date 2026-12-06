@@ -20,5 +20,5 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
   const { slug } = await params;
   const r = GUIDES.find((x) => x.slug === slug);
   if (!r) notFound();
-  return <ResourceArticle crumb="Guides" crumbHref="/guides/" resource={r} />;
+  return <ResourceArticle crumb="Guides" crumbHref="/guides/" resource={r} siblings={GUIDES} />;
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 import { CommandSearch } from "@/components/command-search";
+import { ResourcesMenu } from "@/components/resources-menu";
 import { COMPETITORS } from "@/content/competitors";
 import { site } from "@/lib/site";
 
@@ -50,12 +51,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   {n.label}
                 </Link>
               ))}
+              <ResourcesMenu />
               <CommandSearch />
               <a
-                href={site.appUrl}
+                href={site.signinPath}
                 className="whitespace-nowrap rounded-lg bg-dawn px-4 py-2 font-semibold text-white hover:bg-[#b3361a]"
               >
-                Open the app
+                Sign in
               </a>
             </nav>
           </div>
@@ -87,6 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
             <div className="flex flex-col gap-2.5">
               <span className="font-semibold text-ink">Learn</span>
+              <Link href="/blog/" className="hover:text-ink">Blog</Link>
               <Link href="/guides/" className="hover:text-ink">Guides</Link>
               <Link href="/templates/" className="hover:text-ink">Free templates</Link>
               <Link href="/for/" className="hover:text-ink">Use cases</Link>

@@ -20,5 +20,5 @@ export default async function TemplatePage({ params }: { params: Promise<Params>
   const { slug } = await params;
   const r = TEMPLATES.find((x) => x.slug === slug);
   if (!r) notFound();
-  return <ResourceArticle crumb="Templates" crumbHref="/templates/" resource={r} />;
+  return <ResourceArticle crumb="Templates" crumbHref="/templates/" resource={r} siblings={TEMPLATES} />;
 }

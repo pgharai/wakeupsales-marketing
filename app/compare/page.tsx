@@ -22,7 +22,7 @@ export default function CompareIndex() {
           where it fits, where another tool fits better, and what each one costs.
         </p>
         <div className="mt-9 flex justify-center">
-          <PrimaryCta href={site.appUrl}>Start on the free plan</PrimaryCta>
+          <PrimaryCta href={site.signupPath}>Start on the free plan</PrimaryCta>
         </div>
       </section>
 

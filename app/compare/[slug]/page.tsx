@@ -43,5 +43,5 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
 
   const r = COMPARE.find((x) => x.slug === slug);
   if (!r) notFound();
-  return <ResourceArticle crumb="Compare" crumbHref="/compare/" resource={r} />;
+  return <ResourceArticle crumb="Tools compared" crumbHref="/compare/" resource={r} siblings={COMPARE} />;
 }

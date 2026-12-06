@@ -257,7 +257,7 @@ export default function HomePage() {
           <h2 className="font-display text-4xl font-bold tracking-tight">Start with the free plan</h2>
           <p className="mx-auto mt-4 max-w-xl text-[#d4d4d4]">One pipeline, no setup. Upgrade when you need more.</p>
           <div className="mt-9 flex justify-center">
-            <PrimaryCta href={site.appUrl}>Start on the free plan</PrimaryCta>
+            <PrimaryCta href={site.signupPath}>Start on the free plan</PrimaryCta>
           </div>
         </div>
       </section>

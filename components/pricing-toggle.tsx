@@ -55,7 +55,7 @@ export function PricingCards() {
                 {annual && saving && price ? `Billed yearly. $${p.monthly} a month if billed monthly.` : price ? "Billed monthly." : ""}
               </p>
               <a
-                href={site.appUrl}
+                href={site.signupPath}
                 className={`mt-7 rounded-lg px-5 py-3 text-center text-sm font-semibold transition-colors ${
                   p.highlight ? "bg-dawn text-white hover:bg-[#b3361a]" : "border border-ink text-ink hover:bg-paper"
                 }`}

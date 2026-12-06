@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { POSTS } from "@/content/blog";
 import { COMPETITORS } from "@/content/competitors";
 import { COMPARE, GUIDES, TEMPLATES, USE_CASES } from "@/content/resources";
 import { site } from "@/lib/site";
@@ -22,6 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...GUIDES.map((r) => `/guides/${r.slug}/`),
     "/templates/",
     ...TEMPLATES.map((r) => `/templates/${r.slug}/`),
+    "/blog/",
+    ...POSTS.map((p) => `/blog/${p.slug}/`),
   ];
   return paths.map((p) => ({ url: `${site.url}${p}`, lastModified: site.pricesCheckedOn }));
 }

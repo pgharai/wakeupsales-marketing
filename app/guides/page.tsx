@@ -13,6 +13,7 @@ export default function GuideIndex() {
       title="Guides"
       intro="Short, practical steps for running a sales pipeline on your own. Each one takes less time to read than to do."
       basePath="/guides/"
+      crumb="Guides"
       items={GUIDES}
     />
   );

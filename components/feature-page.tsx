@@ -112,7 +112,7 @@ export function FeaturePage({
           <h2 className="font-display text-4xl font-bold tracking-tight">{closing.title}</h2>
           <p className="mx-auto mt-4 max-w-xl text-[#d4d4d4]">{closing.body}</p>
           <div className="mt-9 flex justify-center">
-            <PrimaryCta href={site.appUrl}>{ctaLabel}</PrimaryCta>
+            <PrimaryCta href={site.signupPath}>{ctaLabel}</PrimaryCta>
           </div>
         </div>
       </section>

@@ -13,6 +13,7 @@ export default function UseCaseIndex() {
       title="Use cases"
       intro="Stages, next steps and weekly reviews for the kinds of solo work people run in Wakeupsales."
       basePath="/for/"
+      crumb="Use cases"
       items={USE_CASES}
     />
   );

@@ -64,7 +64,7 @@ export function CompareAlternative({ c }: { c: Competitor }) {
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink/75">{c.summary}</p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <PrimaryCta href={site.appUrl}>Start on the free plan</PrimaryCta>
+          <PrimaryCta href={site.signupPath}>Start on the free plan</PrimaryCta>
           <SecondaryCta href="/pricing/">See plans</SecondaryCta>
         </div>
       </section>
@@ -213,7 +213,7 @@ export function CompareAlternative({ c }: { c: Competitor }) {
           <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Try Wakeupsales on your own deals</h2>
           <p className="mx-auto mt-4 max-w-xl text-[#d4d4d4]">The free plan has one pipeline and up to 100 open deals. No trial clock.</p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <PrimaryCta href={site.appUrl}>Start on the free plan</PrimaryCta>
+            <PrimaryCta href={site.signupPath}>Start on the free plan</PrimaryCta>
             <Link href="/compare/" className="inline-flex items-center rounded-lg border border-white/30 px-5 py-3 text-base font-semibold text-white hover:bg-white/10">
               See all comparisons
             </Link>

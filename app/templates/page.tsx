@@ -13,6 +13,7 @@ export default function TemplateIndex() {
       title="Free templates"
       intro="Copy and change these for your own work. No sign-up needed to use them."
       basePath="/templates/"
+      crumb="Free templates"
       items={TEMPLATES}
     />
   );

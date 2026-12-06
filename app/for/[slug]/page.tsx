@@ -20,5 +20,5 @@ export default async function UseCasePage({ params }: { params: Promise<Params> 
   const { slug } = await params;
   const r = USE_CASES.find((x) => x.slug === slug);
   if (!r) notFound();
-  return <ResourceArticle crumb="Use cases" crumbHref="/for/" resource={r} />;
+  return <ResourceArticle crumb="Use cases" crumbHref="/for/" resource={r} siblings={USE_CASES} />;
 }

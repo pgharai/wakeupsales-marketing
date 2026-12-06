@@ -40,7 +40,7 @@ export default function FeaturesIndex() {
         ))}
       </ul>
       <div className="mt-16">
-        <PrimaryCta href={site.appUrl}>Start on the free plan</PrimaryCta>
+        <PrimaryCta href={site.signupPath}>Start on the free plan</PrimaryCta>
       </div>
     </div>
   );

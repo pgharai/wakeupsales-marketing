@@ -1,3 +1,4 @@
+import { POSTS } from "@/content/blog";
 import { COMPETITORS } from "@/content/competitors";
 import { COMPARE, GUIDES, TEMPLATES, USE_CASES } from "@/content/resources";
 import { site } from "@/lib/site";
@@ -24,6 +25,8 @@ export function GET() {
     ...GUIDES.map((r) => `- [${r.title}](${site.url}/guides/${r.slug}/): ${r.description}`),
     `- [Free templates](${site.url}/templates/): Follow-up emails, pipeline stages, proposal outline, review checklist, lead intake.`,
     ...TEMPLATES.map((r) => `- [${r.title}](${site.url}/templates/${r.slug}/): ${r.description}`),
+    `- [Blog](${site.url}/blog/): Listicles and articles on CRM tools, pricing, follow-ups and weekly reviews.`,
+    ...POSTS.map((p) => `- [${p.title}](${site.url}/blog/${p.slug}/): ${p.description}`),
     "",
     "## Notes",
     `- Prices were checked on ${site.pricesCheckedOn}. Vendor prices change, so check the vendor page.`,

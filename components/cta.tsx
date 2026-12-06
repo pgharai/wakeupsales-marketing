@@ -1,6 +1,6 @@
 import { site } from "@/lib/site";
 
-export function PrimaryCta({ children = "Start free", href = site.appUrl, className = "" }: { children?: React.ReactNode; href?: string; className?: string }) {
+export function PrimaryCta({ children = "Start free", href = site.signupPath, className = "" }: { children?: React.ReactNode; href?: string; className?: string }) {
   return (
     <a
       href={href}
