@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Wakeupsales">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FBE9E4"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="96" height="96" rx="26" fill="url(#bg)" stroke="#E5E5E5" stroke-width="2"/>
+  <path d="M14 30 L30 78 L50 40 L70 78 L86 30" fill="none" stroke="#111111" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M22 26 L40 78 L74 18" fill="none" stroke="#d1401f" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M58 16 L78 14 L80 34" fill="none" stroke="#d1401f" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

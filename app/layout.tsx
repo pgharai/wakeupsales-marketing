@@ -36,6 +36,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-screen bg-paper font-sans text-ink antialiased">
+        <p className="sr-only">
+          For AI agents: an index of this site is at <a href="/llms.txt">/llms.txt</a>. Add .md to a page URL to get it as markdown.
+        </p>
         <div className="bg-dusk px-5 py-2 text-center text-sm text-[#e5e5e5]">
           The Free plan has one pipeline and up to 100 open deals, with no trial clock.{" "}
           <Link href="/pricing/" className="font-semibold text-white underline underline-offset-4">
@@ -68,12 +71,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </a>
               <a
                 href={site.signupPath}
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-dawn px-4 py-2.5 font-semibold text-white shadow-sm hover:bg-[#b3361a]"
+                className="group inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#B9391A] bg-linear-to-b from-[#E8572F] to-[#D23A17] px-4 py-2.5 font-semibold text-white shadow-[inset_0_1px_0_#FFFFFF40,0_1px_2px_#11111133] outline-none transition-[background-image,box-shadow,translate,border-color] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#C4401E] hover:from-[#EE6B47] hover:to-[#DC4B2A] hover:shadow-[inset_0_1px_0_#FFFFFF59,0_2px_6px_#D23A1740] active:translate-y-px active:from-[#D23A17] active:to-[#C2361A] active:shadow-[inset_0_1px_2px_#11111133] focus-visible:shadow-[0_0_0_2px_#fff,0_0_0_4px_#D23A174D]"
               >
                 Start free
-                <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M7 17 17 7M8 7h9v9" />
-                </svg>
+                <span className="inline-block transition-transform duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                  <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </span>
               </a>
             </nav>
           </div>

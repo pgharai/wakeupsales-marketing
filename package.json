@@ -6,7 +6,9 @@
     "dev": "next dev -p 3001",
     "build": "next build && pagefind --site out --output-subdir pagefind",
     "start": "npx serve out",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "predev": "node scripts/build-markdown.mjs",
+    "prebuild": "node scripts/build-markdown.mjs"
   },
   "dependencies": {
     "next": "16.5.0",
